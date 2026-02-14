@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Karaokê - Evento Privado</title>
+
+<style>
+body{
+  font-family: Arial;
+  text-align:center;
+  background:#111;
+  color:white;
+}
+
+h1{
+  font-size:40px;
+}
+
+input, button{
+  padding:10px;
+  font-size:18px;
+}
+
+#fila{
+  margin-top:30px;
+  font-size:24px;
+}
+
+.intervalo{
+  font-size:30px;
+  color:yellow;
+  margin-top:40px;
+  animation: piscar 1s infinite;
+}
+
+@keyframes piscar{
+  0%{opacity:1;}
+  50%{opacity:0.3;}
+  100%{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎤 Karaokê - Fila Oficial</h1>
+
+<input id="nome" placeholder="Digite seu nome">
+<button onclick="adicionar()">Entrar na fila</button>
+<button onclick="proximo()">Próximo</button>
+
+<div id="fila"></div>
+<div id="intervalo"></div>
+
+<audio id="musica" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<script>
+let fila = [];
+
+function atualizar(){
+  let div = document.getElementById("fila");
+  let intervalo = document.getElementById("intervalo");
+  div.innerHTML = "";
+
+  if(fila.length == 0){
+    intervalo.innerHTML = "INTERVALO 🎶<br>Próximo show em 10 segundos!";
+    document.getElementById("musica").play();
+  }else{
+    intervalo.innerHTML = "";
+    document.getElementById("musica").pause();
+  }
+
+  fila.forEach((nome, index)=>{
+    div.innerHTML += (index+1) + " - " + nome + "<br>";
+  });
+}
+
+function adicionar(){
+  let nome = document.getElementById("nome").value;
+  if(nome != ""){
+    fila.push(nome);
+    document.getElementById("nome").value = "";
+    atualizar();
+  }
+}
+
+function proximo(){
+  fila.shift();
+  atualizar();
+}
+
+atualizar();
+</script>
+
+</body>
+</html>
